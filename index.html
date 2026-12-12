@@ -104,6 +104,8 @@ input[type=email]:focus{outline:2px solid var(--ink);outline-offset:2px}
 button{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:17px 26px;background:var(--ink);color:var(--bone);border:1px solid var(--ink);border-radius:0;cursor:pointer;transition:background-color .15s,color .15s}
 button:hover,button:focus-visible{background:transparent;color:var(--ink)}
 .fine{margin-top:12px;font-size:15px;color:var(--mute)}
+.fine.privacy{margin-top:6px;font-size:13.5px}
+.privacy a{text-underline-offset:3px}
 .hp{position:absolute;left:-9999px;height:0;overflow:hidden}
 .ok{display:none;margin-top:30px;max-width:30em;padding:22px;border:1px solid var(--ink);background:var(--paper)}
 .ok p+p{margin-top:6px;color:var(--mute);font-size:16px}
@@ -162,11 +164,12 @@ footer .wrap{flex-direction:row;justify-content:space-between}
       </div>
       <div class="hp" aria-hidden="true"><input type="text" name="company" tabindex="-1" autocomplete="off"></div>
       <p class="err" id="err" role="alert">Please enter a valid email address.</p>
-      <p class="fine">Be first to know when TOWNES launches, and first in line for the first run. We will only email you about the launch.</p>
+      <p class="fine">By joining, you agree to get emails from Townes: a short welcome series about the deodorant and the founding list, then launch and preorder news. Unsubscribe anytime.</p>
+      <p class="fine privacy">We will never sell your email address, and we use it only to send you Townes emails. <!-- TODO: PRIVACY POLICY URL --><a href="#privacy-policy-url">Privacy Policy</a></p>
     </form>
     <div class="ok" id="ok" role="status" tabindex="-1">
       <p>You are on the list.</p>
-      <p>We will write when the first run is ready. Nothing before then.</p>
+      <p>Watch your inbox for a short welcome from Townes.</p>
     </div>
   </div>
   <figure>
