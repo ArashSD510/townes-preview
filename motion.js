@@ -43,6 +43,55 @@
       }
     });
 
+    // Motion v2: parallax on the below-fold image, plus brief section handoffs (desktop only).
+    // Transform and opacity only. Pins use pinSpacing:false, so layout never changes.
+    mm.add({
+      full: '(prefers-reduced-motion: no-preference) and (min-width: 769px) and (min-height: 600px)',
+      light: '(prefers-reduced-motion: no-preference) and (max-width: 768px)',
+      anyMotion: '(prefers-reduced-motion: no-preference)'
+    }, function (c) {
+      var cond = c.conditions;
+      if (!cond.anyMotion) return;
+
+      // 1) Subtle parallax: image scaled 1.1 inside an overflow-hidden frame, small scrubbed travel.
+      var frame = document.querySelector('.band-frame');
+      var img = frame && frame.querySelector('img');
+      if (img) {
+        var travel = cond.full ? 4 : 2.5; // yPercent, kept under the 5% overhang of a 1.1 scale
+        gsap.fromTo(img, { scale: 1.1, yPercent: -travel }, {
+          scale: 1.1, yPercent: travel, ease: 'none',
+          scrollTrigger: { trigger: frame, start: 'top bottom', end: 'bottom top', scrub: 1 }
+        });
+      }
+
+      // 2) Handoffs: the next section slides up over a briefly pinned previous one.
+      if (cond.full) {
+        var ritualSec = document.querySelector('section:not(.dark):not(.sec-faq)');
+        var darkSec = document.querySelector('section.dark');
+        function handoff(prev) {
+          if (!prev) return;
+          var inner = prev.querySelector('.wrap');
+          var len = function () { return '+=' + prev.offsetHeight; };
+          ScrollTrigger.create({
+            trigger: prev, start: 'top top', end: len,
+            pin: true, pinSpacing: false, invalidateOnRefresh: true
+          });
+          gsap.to(inner, {
+            opacity: 0.35, scale: 0.97, transformOrigin: '50% 0%', ease: 'none',
+            scrollTrigger: { trigger: prev, start: 'top top', end: len, scrub: true, invalidateOnRefresh: true }
+          });
+        }
+        handoff(ritualSec); // dark section slides over the ritual section
+        handoff(darkSec);   // FAQ slides over the dark section
+      }
+
+      // Re-measure once the image and fonts have settled.
+      function refresh() { ScrollTrigger.refresh(); }
+      if (img && !img.complete) img.addEventListener('load', refresh, { once: true });
+      window.addEventListener('load', refresh, { once: true });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
+    });
+
     // FAQ accordion: runs for everyone; reduced motion just makes it instant.
     mm.add({ motion: '(prefers-reduced-motion: no-preference)', reduce: '(prefers-reduced-motion: reduce)' }, function (c) {
       var instant = !c.conditions.motion;

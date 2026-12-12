@@ -27,6 +27,18 @@ header .mono{color:var(--mute)}
 .hero h1{font-weight:400;font-size:clamp(44px,12vw,92px);line-height:1;letter-spacing:-.01em;margin:14px 0 20px}
 .hero h1 em{font-style:italic;display:block}
 .lede{font-size:21px;max-width:30em;color:#2a2926}
+.frame{overflow:hidden;background:#d9d2c4}
+.band{padding-bottom:56px}
+.band-frame{overflow:hidden;aspect-ratio:4/3;background:#d9d2c4}
+.band-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:22% 50%}
+section.dark{position:relative;z-index:1}
+.sec-faq{position:relative;z-index:2;background:var(--bone)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+.hero .frame img{transition:transform .9s cubic-bezier(.2,.6,.2,1)}
+.hero .frame:hover img{transform:scale(1.03)}
+a.mark{transition:opacity .2s}
+a.mark:hover{opacity:.55}
+}
 .hero figure img{display:block;width:100%;height:auto;background:#d9d2c4}
 figcaption{margin-top:10px;color:var(--mute)}
 form{margin-top:30px;max-width:30em}
@@ -67,6 +79,9 @@ h2{font-weight:400;font-size:clamp(32px,7vw,48px);line-height:1.1;margin-bottom:
 footer{padding:40px 0 56px;border-top:1px solid var(--line);color:var(--mute)}
 footer .wrap{display:flex;flex-direction:column;gap:8px}
 @media(min-width:760px){
+.band{padding-bottom:88px}
+.band-frame{aspect-ratio:16/9}
+.band-frame img{object-position:50% 50%}
 body{font-size:20px}
 .wrap{padding:0 40px}
 .hero{grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;padding-top:72px;padding-bottom:88px}
@@ -103,9 +118,13 @@ footer .wrap{flex-direction:row;justify-content:space-between}
     </div>
   </div>
   <figure>
-    <img src="townes-concept-crop.jpg" width="680" height="804" alt="Concept render of a matte black cylindrical deodorant case with a bone carton, both marked TOWNES">
+    <div class="frame"><img src="townes-concept-crop.jpg" width="680" height="804" alt="Concept render of a matte black cylindrical deodorant case with a bone carton, both marked TOWNES"></div>
     <figcaption class="mono">Concept render. Final design may differ.</figcaption>
   </figure>
+</div>
+
+<div class="wrap band">
+  <div class="band-frame"><img src="townes-concept-wide.jpg" width="1152" height="640" loading="lazy" alt="Concept render of the TOWNES matte black case and bone carton on a stone shelf"></div>
 </div>
 
 <section>
@@ -129,7 +148,7 @@ footer .wrap{flex-direction:row;justify-content:space-between}
   </div>
 </section>
 
-<section>
+<section class="sec-faq">
   <div class="wrap faq">
     <p class="mono" style="color:var(--mute)">Questions</p>
     <h2>Good to know</h2>
