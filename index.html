@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preload" as="image" href="townes-concept-wide.jpg" media="(min-width:760px)" fetchpriority="high">
+<link rel="preload" as="image" href="townes-hero-left-1920.jpg" imagesrcset="townes-hero-left-1920.jpg 1920w, townes-hero-left-2560.jpg 2560w, townes-hero-left-3840.jpg 3840w" imagesizes="100vw" media="(min-width:760px)" fetchpriority="high">
 <link rel="preload" as="image" href="townes-concept-crop.jpg" media="(max-width:759px)" fetchpriority="high">
 <meta name="robots" content="noindex,nofollow">
 <title>TOWNES | The deodorant you keep</title>
@@ -209,6 +209,40 @@ section.hero2{position:relative;display:grid;grid-template-columns:minmax(0,1fr)
 .hero-action{width:min(100%,270px)}
 .hero-action .lede{font-size:17px}
 }
+
+/* hero-left: desktop sign-up grouped with the headline in one bottom-left column */
+.hero-copy{display:contents}
+@media(min-width:980px){
+.hero2{--hh:100svh;grid-template-rows:minmax(var(--hh),auto)}
+.hero-media img{object-position:50% 50%}
+.hero-media::after{background:linear-gradient(to top,rgba(244,240,231,.42) 0,rgba(244,240,231,.16) 24%,rgba(244,240,231,0) 44%),linear-gradient(to right,rgba(244,240,231,.46) 0,rgba(244,240,231,.22) 22%,rgba(244,240,231,0) 42%)}
+.hero-copy{display:flex;flex-direction:column;align-items:stretch;grid-area:1/1;align-self:end;justify-self:start;position:relative;z-index:2;
+  width:clamp(380px,30vw,640px);padding:0 0 clamp(64px,19svh,210px);margin-left:clamp(40px,3.2vw,88px);color:var(--ink)}
+.hero-text{grid-area:auto;align-self:auto;justify-self:auto;padding:0;max-width:none}
+.hero-text h1{font-size:clamp(30px,1.8vw,46px);line-height:1.12;margin-top:12px}
+.hero-text h1 .h1-l{white-space:nowrap}
+.hero-action .lede,.hero-action form{max-width:440px}
+.hero-action{grid-area:auto;align-self:auto;justify-self:auto;position:static;width:auto;max-width:none;padding:0;margin:0}
+.hero-action .lede{font-size:clamp(16px,1.02vw,20px);line-height:1.45;margin-top:18px;max-width:34em}
+.hero-action form{margin-top:22px}
+.hero-action .fine{font-size:12px;line-height:1.45;margin-top:10px;color:#232220}
+.hero-action .fine.privacy{font-size:12px;margin-top:4px}
+.hero-cap{left:clamp(40px,3.2vw,88px);bottom:26px}
+}
+@media(min-width:980px) and (max-width:1279px){
+.hero-copy{width:340px;margin-left:40px;padding-bottom:clamp(58px,15svh,150px)}
+.hero-action{width:auto}
+.hero-action .lede{font-size:16px}
+.hero-cap{left:40px}
+}
+@media(min-width:980px) and (max-height:820px){
+.hero-copy{padding-bottom:clamp(54px,13svh,120px)}
+.hero-text h1{font-size:clamp(28px,1.9vw,40px)}
+.hero-action .lede{margin-top:12px}
+.hero-action form{margin-top:14px}
+.hero-action .fine{margin-top:8px}
+.hero-cap{bottom:20px}
+}
 </style>
 </head>
 <body>
@@ -219,10 +253,11 @@ section.hero2{position:relative;display:grid;grid-template-columns:minmax(0,1fr)
   <div class="hero-media">
     <picture>
       <source media="(max-width:759px)" srcset="townes-concept-crop.jpg" width="680" height="804">
-      <img src="townes-concept-wide.jpg" width="1152" height="640" fetchpriority="high" decoding="async" alt="Concept render of a raw steel cylindrical deodorant case with a knurled twist base, engraved TOWNES, beside a bone carton">
+      <img src="townes-hero-left-1920.jpg" srcset="townes-hero-left-1920.jpg 1920w, townes-hero-left-2560.jpg 2560w, townes-hero-left-3840.jpg 3840w" sizes="100vw" width="3840" height="2160" fetchpriority="high" decoding="async" alt="Concept render of a raw steel cylindrical deodorant case with a knurled twist base, engraved TOWNES, beside a bone carton">
     </picture>
     <p class="mono hero-cap">Concept render. Not final.</p>
   </div>
+  <div class="hero-copy">
   <div class="hero-text">
     <p class="mono">Deodorant &middot; Cedar Vetiver</p>
     <h1><span class="h1-l">The deodorant</span> <span class="h1-l">you keep.</span></h1>
@@ -244,6 +279,7 @@ section.hero2{position:relative;display:grid;grid-template-columns:minmax(0,1fr)
       <p>You are on the list.</p>
       <p>Watch your inbox for a short welcome from Townes.</p>
     </div>
+  </div>
   </div>
 </section>
 
