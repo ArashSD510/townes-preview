@@ -7,7 +7,7 @@
 <link rel="preload" as="image" href="townes-concept-crop.jpg" media="(max-width:759px)" fetchpriority="high">
 <meta name="robots" content="noindex,nofollow">
 <title>TOWNES | The deodorant you keep</title>
-<meta name="description" content="TOWNES is a deodorant in a matte black metal case made to be refilled, with refills coming soon. Cedar and vetiver. Join the founding list for first access.">
+<meta name="description" content="TOWNES is a deodorant in a raw steel case made to be refilled, with refills coming soon. Cedar and vetiver. Join the founding list for first access.">
 <script>document.documentElement.className+=" js";</script>
 <meta name="theme-color" content="#ece6da">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -141,23 +141,23 @@ footer .wrap{flex-direction:row;justify-content:space-between}
 }
 
 /* Hero: full-bleed image, transparent header overlay, small uppercase headline bottom-left (Patricks-style composition) */
+/* Steel-case update: the scene is light, so hero text is ink and the scrims are soft light washes instead of dark ones. */
 .site-hd{position:absolute;top:0;left:0;right:0;z-index:5;border-bottom:0;padding:20px 0}
 .site-hd .wrap{max-width:none}
 .site-hd .mono{color:var(--ink)}
 section.hero2{position:relative;display:grid;grid-template-columns:minmax(0,1fr);padding:0}
 .hero-media{grid-area:1/1;position:relative;overflow:hidden;min-height:clamp(400px,60svh,540px);background:#cfc9bd}
 .hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;display:block}
-.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,20,20,.72) 0,rgba(20,20,20,.38) 34%,rgba(20,20,20,0) 62%)}
-.hero-cap{position:absolute;z-index:2;left:24px;bottom:14px;color:rgba(255,255,255,.78)}
-.hero-text{grid-area:1/1;align-self:end;justify-self:start;position:relative;z-index:2;padding:0 24px 44px;color:#fff;max-width:100%}
-.hero-text .mono{color:rgba(255,255,255,.82)}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(244,240,231,.8) 0,rgba(244,240,231,.5) 26%,rgba(244,240,231,0) 52%)}
+.hero-cap{position:absolute;z-index:2;left:24px;bottom:14px;color:#3a3834}
+.hero-text{grid-area:1/1;align-self:end;justify-self:start;position:relative;z-index:2;padding:0 24px 44px;color:var(--ink);max-width:100%}
+.hero-text .mono{color:#2e2c29}
 .hero-text h1{text-wrap:balance;font-weight:500;font-size:26px;line-height:1.14;letter-spacing:.05em;text-transform:uppercase;margin:10px 0 0}
 .hero-action{padding:30px 24px 44px}
 .hero-action .lede{font-size:20px}
 .hero-action form{margin-top:24px}
 @media(min-width:760px) and (max-width:979px){
 .site-hd{padding:26px 0}
-.hero-media::after{background:linear-gradient(to top,rgba(20,20,20,.78) 0,rgba(20,20,20,.4) 34%,rgba(20,20,20,0) 62%)}
 .hero-media{min-height:clamp(440px,56svh,600px)}
 .hero-text{padding:0 40px 52px}
 .hero-cap{left:40px}
@@ -167,30 +167,38 @@ section.hero2{position:relative;display:grid;grid-template-columns:minmax(0,1fr)
 @media(min-width:980px){
 .site-hd{padding:26px 0}
 .site-hd .mark{color:var(--ink)}
-.site-hd .mono{color:rgba(255,255,255,.88)}
+.site-hd .mono{color:var(--ink)}
 .hero2{--hh:max(620px,86svh);grid-template-rows:minmax(var(--hh),auto)}
 .hero-media{min-height:0}
 .hero-media img{object-position:50% 30%}
-.hero-media::after{background:linear-gradient(to top,rgba(20,20,20,.8) 0,rgba(20,20,20,.5) 36%,rgba(20,20,20,0) 66%),linear-gradient(to left,rgba(20,20,20,.74) 0,rgba(20,20,20,.55) 28%,rgba(20,20,20,0) 56%)}
+.hero-media::after{background:linear-gradient(to top,rgba(244,240,231,.55) 0,rgba(244,240,231,.25) 22%,rgba(244,240,231,0) 42%)}
 .hero-cap{left:40px;bottom:20px}
 .hero-text{padding:120px 40px 60px;max-width:560px}
 .hero-text h1{font-size:30px}
-.hero-action{grid-area:1/1;align-self:end;justify-self:end;position:relative;z-index:2;width:min(100%,460px);padding:120px 40px 60px 0;color:#fff;margin-left:auto}
-.hero-action .lede{color:rgba(255,255,255,.92);font-size:19px}
+.hero-action{grid-area:1/1;align-self:start;justify-self:end;position:relative;z-index:2;width:min(100%,540px);padding:104px 40px 0 100px;margin-left:auto;color:var(--ink);background:none}
+.hero-action .lede{color:#1f1e1c;font-size:19px}
 .hero-action form{margin-top:18px}
-.hero-action label.mono{color:rgba(255,255,255,.82);margin-bottom:8px}
-.hero-action input[type=email]{background:rgba(20,20,20,.28);color:#fff;border-color:rgba(255,255,255,.75)}
-.hero-action input[type=email]::placeholder{color:rgba(255,255,255,.72)}
-.hero-action input[type=email]:focus{outline-color:#fff}
-.hero-action button{background:var(--bone);color:var(--ink);border-color:var(--bone)}
-.hero-action button:hover,.hero-action button:focus-visible{background:transparent;color:var(--bone)}
-.hero-action .fine{color:rgba(255,255,255,.78);font-size:14px;margin-top:10px}
+.hero-action label.mono{color:var(--ink);margin-bottom:8px}
+.hero-action input[type=email]{background:rgba(244,240,231,.72);color:var(--ink);border-color:var(--ink)}
+.hero-action input[type=email]::placeholder{color:#4a4741}
+.hero-action .fine{color:var(--ink);font-size:14px;margin-top:10px}
 .hero-action .fine.privacy{font-size:13px}
-.hero-action .fine a{color:#fff}
-.hero-action .err{color:#ffb4a6}
-.hero-action .ok{background:rgba(20,20,20,.55);border-color:rgba(255,255,255,.75);color:#fff}
-.hero-action .ok p+p{color:rgba(255,255,255,.82)}
 .hero-action .row{flex-direction:column}
+}
+/* Desktop overlay form: keep the consent lines above the carton label */
+@media(min-width:980px){
+.hero-action{padding-top:92px}
+.hero-action .lede{line-height:1.4}
+.hero-action form{margin-top:14px}
+.hero-action input[type=email]{padding-top:13px;padding-bottom:13px}
+.hero-action button{padding-top:15px;padding-bottom:15px}
+.hero-action .fine{margin-top:8px;line-height:1.4}
+}
+@media(min-width:980px) and (max-height:880px){
+.hero-action{padding-top:76px}
+.hero-action form{margin-top:10px}
+.hero-action .fine{font-size:13px}
+.hero-action .fine.privacy{font-size:12.5px;margin-top:4px}
 }
 </style>
 </head>
@@ -202,7 +210,7 @@ section.hero2{position:relative;display:grid;grid-template-columns:minmax(0,1fr)
   <div class="hero-media">
     <picture>
       <source media="(max-width:759px)" srcset="townes-concept-crop.jpg" width="680" height="804">
-      <img src="townes-concept-wide.jpg" width="1152" height="640" fetchpriority="high" decoding="async" alt="Concept render of a matte black cylindrical deodorant case with a bone carton, both marked TOWNES">
+      <img src="townes-concept-wide.jpg" width="1152" height="640" fetchpriority="high" decoding="async" alt="Concept render of a raw steel cylindrical deodorant case with a knurled twist base, engraved TOWNES, beside a bone carton">
     </picture>
     <p class="mono hero-cap">Concept render. Final design may differ.</p>
   </div>
@@ -211,7 +219,7 @@ section.hero2{position:relative;display:grid;grid-template-columns:minmax(0,1fr)
     <h1>The deodorant you keep.</h1>
   </div>
   <div class="hero-action">
-    <p class="lede">One matte black metal case for the counter, made to be refilled. Refills are coming soon. Cedar, vetiver, and not much else.</p>
+    <p class="lede">One raw steel case for the counter, made to be refilled. The whole base twists to advance the stick. Refills are coming soon. Cedar, vetiver, and not much else.</p>
     <form id="f" novalidate>
       <label class="mono" for="e">Join the founding list</label>
       <div class="row">
@@ -235,8 +243,8 @@ section.hero2{position:relative;display:grid;grid-template-columns:minmax(0,1fr)
     <div class="gal" data-gallery aria-roledescription="carousel" aria-label="TOWNES concept renders">
       <div class="gal-frame" tabindex="0" aria-label="Concept renders. Use the arrows or swipe.">
         <div class="gal-track">
-          <figure class="gal-slide" data-cap="Concept render. Case and carton." aria-roledescription="slide" aria-label="1 of 4"><img src="townes-concept-crop.jpg" width="680" height="804" loading="lazy" draggable="false" alt="Concept render of the matte black TOWNES case beside its bone carton"></figure>
-          <figure class="gal-slide" data-cap="Concept render. The case." aria-roledescription="slide" aria-label="2 of 4"><img src="townes-g2-case-detail.jpg" width="380" height="475" loading="lazy" draggable="false" alt="Concept render, close view of the matte black case with TOWNES on the curve"></figure>
+          <figure class="gal-slide" data-cap="Concept render. Case and carton." aria-roledescription="slide" aria-label="1 of 4"><img src="townes-concept-crop.jpg" width="680" height="804" loading="lazy" draggable="false" alt="Concept render of the raw steel TOWNES case with a knurled twist base beside its bone carton"></figure>
+          <figure class="gal-slide" data-cap="Concept render. The case." aria-roledescription="slide" aria-label="2 of 4"><img src="townes-g2-case-detail.jpg" width="380" height="475" loading="lazy" draggable="false" alt="Concept render, close view of the raw steel case engraved TOWNES above its knurled twist base"></figure>
           <figure class="gal-slide" data-cap="Concept render. The carton." aria-roledescription="slide" aria-label="3 of 4"><img src="townes-g3-carton-detail.jpg" width="340" height="425" loading="lazy" draggable="false" alt="Concept render, close view of the bone carton marked TOWNES Deodorant"></figure>
           <figure class="gal-slide" data-cap="Label mockup. Not final." aria-roledescription="slide" aria-label="4 of 4"><img src="townes-g4-refill-label.jpg" width="720" height="900" loading="lazy" draggable="false" alt="Typeset mockup of the refill label: TOWNES, Deodorant Refill, Cedar Vetiver"></figure>
         </div>
@@ -252,7 +260,7 @@ section.hero2{position:relative;display:grid;grid-template-columns:minmax(0,1fr)
 
     <div class="story">
       <p class="mono lbl">01 / The object</p>
-      <div class="story-step"><span class="mono lbl">01</span><h3>The deodorant you keep.</h3><p>One matte black metal case for the counter.</p></div>
+      <div class="story-step"><span class="mono lbl">01</span><h3>The deodorant you keep.</h3><p>One raw steel case for the counter.</p></div>
       <div class="story-step"><span class="mono lbl">02</span><h3>Cedar and vetiver.</h3><p>Warm and woody, and meant to sit quietly.</p></div>
       <div class="story-step"><span class="mono lbl">03</span><h3>Made to be refilled.</h3><p>The case is made to be refilled, so it stays. Refills are coming soon.</p></div>
       <div class="story-step"><span class="mono lbl">04</span><h3>For odor, nothing louder.</h3><p>TOWNES is a deodorant made for odor. It is not an antiperspirant.</p><p><a class="btn" href="#f">Join the founding list</a></p></div>
@@ -265,7 +273,7 @@ section.hero2{position:relative;display:grid;grid-template-columns:minmax(0,1fr)
     <p class="mono">02 / What it is</p>
     <h2>Cedar, vetiver, and not much else.</h2>
     <ol class="irows">
-      <li class="irow"><span class="mono irow-n">01</span><span class="irow-b">The case</span><span class="mono irow-i">[Matte black metal]</span><span class="irow-d">Made to sit next to the sink for years.</span></li>
+      <li class="irow"><span class="mono irow-n">01</span><span class="irow-b">The case</span><span class="mono irow-i">[Raw steel]</span><span class="irow-d">Made to sit next to the sink for years.</span></li>
       <li class="irow"><span class="mono irow-n">02</span><span class="irow-b">Refills</span><span class="mono irow-i">[Coming soon]</span><span class="irow-d">The case is made to be refilled, so it stays. Refills are coming soon.</span></li>
       <li class="irow"><span class="mono irow-n">03</span><span class="irow-b">The scent</span><span class="mono irow-i">[Cedar and vetiver]</span><span class="irow-d">Warm and woody, and meant to sit quietly.</span></li>
       <li class="irow"><span class="mono irow-n">04</span><span class="irow-b">For odor</span><span class="mono irow-i">[Deodorant]</span><span class="irow-d">A deodorant for odor, nothing louder. Not an antiperspirant.</span></li>
@@ -286,12 +294,72 @@ section.hero2{position:relative;display:grid;grid-template-columns:minmax(0,1fr)
   <div class="wrap spec-grid">
     <figure class="spec-fig">
       <svg class="spec-svg" viewBox="0 0 360 560" role="img" aria-labelledby="svgt" fill="none" stroke="currentColor" stroke-width="1">
-        <title id="svgt">Line drawing of the TOWNES case: a plain round cylinder with a flush cap and one fine seam. Dimensions to be confirmed.</title>
+        <title id="svgt">Line drawing of the TOWNES case: a round cylinder with a lift-off cap and a full-width knurled twist base below a seam. Dimensions to be confirmed.</title>
+        <defs><clipPath id="knurlclip"><rect x="120" y="449" width="120" height="41"/></clipPath></defs>
         <line class="ln" x1="180" y1="48" x2="180" y2="512" stroke-dasharray="6 5" opacity=".35" vector-effect="non-scaling-stroke"/>
         <rect class="ln" x="120" y="70" width="120" height="420" vector-effect="non-scaling-stroke"/>
         <line class="ln" x1="120" y1="181" x2="240" y2="181" vector-effect="non-scaling-stroke"/>
+        <line class="ln" x1="120" y1="449" x2="240" y2="449" vector-effect="non-scaling-stroke"/>
+        <g class="ln" clip-path="url(#knurlclip)" opacity=".55" vector-effect="non-scaling-stroke">
+          <line x1="66" y1="490" x2="107" y2="449"/>
+          <line x1="66" y1="449" x2="107" y2="490"/>
+          <line x1="75" y1="490" x2="116" y2="449"/>
+          <line x1="75" y1="449" x2="116" y2="490"/>
+          <line x1="84" y1="490" x2="125" y2="449"/>
+          <line x1="84" y1="449" x2="125" y2="490"/>
+          <line x1="93" y1="490" x2="134" y2="449"/>
+          <line x1="93" y1="449" x2="134" y2="490"/>
+          <line x1="102" y1="490" x2="143" y2="449"/>
+          <line x1="102" y1="449" x2="143" y2="490"/>
+          <line x1="111" y1="490" x2="152" y2="449"/>
+          <line x1="111" y1="449" x2="152" y2="490"/>
+          <line x1="120" y1="490" x2="161" y2="449"/>
+          <line x1="120" y1="449" x2="161" y2="490"/>
+          <line x1="129" y1="490" x2="170" y2="449"/>
+          <line x1="129" y1="449" x2="170" y2="490"/>
+          <line x1="138" y1="490" x2="179" y2="449"/>
+          <line x1="138" y1="449" x2="179" y2="490"/>
+          <line x1="147" y1="490" x2="188" y2="449"/>
+          <line x1="147" y1="449" x2="188" y2="490"/>
+          <line x1="156" y1="490" x2="197" y2="449"/>
+          <line x1="156" y1="449" x2="197" y2="490"/>
+          <line x1="165" y1="490" x2="206" y2="449"/>
+          <line x1="165" y1="449" x2="206" y2="490"/>
+          <line x1="174" y1="490" x2="215" y2="449"/>
+          <line x1="174" y1="449" x2="215" y2="490"/>
+          <line x1="183" y1="490" x2="224" y2="449"/>
+          <line x1="183" y1="449" x2="224" y2="490"/>
+          <line x1="192" y1="490" x2="233" y2="449"/>
+          <line x1="192" y1="449" x2="233" y2="490"/>
+          <line x1="201" y1="490" x2="242" y2="449"/>
+          <line x1="201" y1="449" x2="242" y2="490"/>
+          <line x1="210" y1="490" x2="251" y2="449"/>
+          <line x1="210" y1="449" x2="251" y2="490"/>
+          <line x1="219" y1="490" x2="260" y2="449"/>
+          <line x1="219" y1="449" x2="260" y2="490"/>
+          <line x1="228" y1="490" x2="269" y2="449"/>
+          <line x1="228" y1="449" x2="269" y2="490"/>
+          <line x1="237" y1="490" x2="278" y2="449"/>
+          <line x1="237" y1="449" x2="278" y2="490"/>
+          <line x1="246" y1="490" x2="287" y2="449"/>
+          <line x1="246" y1="449" x2="287" y2="490"/>
+          <line x1="255" y1="490" x2="296" y2="449"/>
+          <line x1="255" y1="449" x2="296" y2="490"/>
+          <line x1="264" y1="490" x2="305" y2="449"/>
+          <line x1="264" y1="449" x2="305" y2="490"/>
+          <line x1="273" y1="490" x2="314" y2="449"/>
+          <line x1="273" y1="449" x2="314" y2="490"/>
+          <line x1="282" y1="490" x2="323" y2="449"/>
+          <line x1="282" y1="449" x2="323" y2="490"/>
+          <line x1="291" y1="490" x2="332" y2="449"/>
+          <line x1="291" y1="449" x2="332" y2="490"/>
+          <line x1="300" y1="490" x2="341" y2="449"/>
+          <line x1="300" y1="449" x2="341" y2="490"/>
+          <line x1="309" y1="490" x2="350" y2="449"/>
+          <line x1="309" y1="449" x2="350" y2="490"/>
+        </g>
         <line class="ln" x1="124" y1="70" x2="124" y2="181" opacity=".3" vector-effect="non-scaling-stroke"/>
-        <line class="ln" x1="124" y1="181" x2="124" y2="490" opacity=".3" vector-effect="non-scaling-stroke"/>
+        <line class="ln" x1="124" y1="181" x2="124" y2="449" opacity=".3" vector-effect="non-scaling-stroke"/>
         <text class="ln" x="180" y="392" text-anchor="middle" fill="currentColor" stroke="none" font-family="Cormorant Garamond, Georgia, serif" font-size="14" letter-spacing="4.5">TOWNES</text>
         <g class="ln" opacity=".55" vector-effect="non-scaling-stroke">
           <line x1="246" y1="70" x2="296" y2="70" stroke-dasharray="3 3"/>
@@ -313,6 +381,8 @@ section.hero2{position:relative;display:grid;grid-template-columns:minmax(0,1fr)
           <line x1="116" y1="124" x2="70" y2="124" opacity=".6"/><text x="64" y="127" text-anchor="end" fill="currentColor" stroke="none">CAP</text>
           <line x1="116" y1="181" x2="70" y2="181" opacity=".6"/><text x="64" y="184" text-anchor="end" fill="currentColor" stroke="none">SEAM</text>
           <line x1="116" y1="388" x2="70" y2="388" opacity=".6"/><text x="64" y="391" text-anchor="end" fill="currentColor" stroke="none">ETCH</text>
+          <line x1="116" y1="449" x2="70" y2="449" opacity=".6"/><text x="64" y="452" text-anchor="end" fill="currentColor" stroke="none">SEAM</text>
+          <line x1="116" y1="470" x2="70" y2="470" opacity=".6"/><text x="64" y="473" text-anchor="end" fill="currentColor" stroke="none">KNURL</text>
         </g>
       </svg>
     </figure>
@@ -321,8 +391,8 @@ section.hero2{position:relative;display:grid;grid-template-columns:minmax(0,1fr)
       <h2>The case, on paper.</h2>
       <dl class="spec">
         <div><dt class="mono">Format</dt><dd>Solid stick deodorant, for odor. Not an antiperspirant.</dd></div>
-        <div><dt class="mono">Case</dt><dd>Round metal cylinder, flush cap, one fine seam</dd></div>
-        <div><dt class="mono">Finish</dt><dd>Matte black</dd></div>
+        <div><dt class="mono">Case</dt><dd>Round metal cylinder, lift-off cap, knurled twist base</dd></div>
+        <div><dt class="mono">Finish</dt><dd>Raw steel</dd></div>
         <div><dt class="mono">Etching</dt><dd>TOWNES, on the curve</dd></div>
         <div><dt class="mono">Carton</dt><dd>Bone, uncoated</dd></div>
         <div><dt class="mono">Scent</dt><dd>Cedar and vetiver</dd></div>
