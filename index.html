@@ -152,6 +152,7 @@ section.hero2{position:relative;display:grid;grid-template-columns:minmax(0,1fr)
 .hero-cap{position:absolute;z-index:2;left:24px;bottom:14px;color:#3a3834}
 .hero-text{grid-area:1/1;align-self:end;justify-self:start;position:relative;z-index:2;padding:0 24px 44px;color:var(--ink);max-width:100%}
 .hero-text .mono{color:#2e2c29}
+.hero-text h1 .h1-l{display:block}
 .hero-text h1{text-wrap:balance;font-weight:500;font-size:26px;line-height:1.14;letter-spacing:.05em;text-transform:uppercase;margin:10px 0 0}
 .hero-action{padding:30px 24px 44px}
 .hero-action .lede{font-size:20px}
@@ -200,6 +201,14 @@ section.hero2{position:relative;display:grid;grid-template-columns:minmax(0,1fr)
 .hero-action .fine{font-size:13px}
 .hero-action .fine.privacy{font-size:12.5px;margin-top:4px}
 }
+/* Desktop hero: narrower form column so it stays on the wall to the right of the carton */
+@media(min-width:980px){
+.hero-action{width:min(100%,400px);padding-left:0}
+}
+@media(min-width:980px) and (max-width:1279px){
+.hero-action{width:min(100%,270px)}
+.hero-action .lede{font-size:17px}
+}
 </style>
 </head>
 <body>
@@ -212,11 +221,11 @@ section.hero2{position:relative;display:grid;grid-template-columns:minmax(0,1fr)
       <source media="(max-width:759px)" srcset="townes-concept-crop.jpg" width="680" height="804">
       <img src="townes-concept-wide.jpg" width="1152" height="640" fetchpriority="high" decoding="async" alt="Concept render of a raw steel cylindrical deodorant case with a knurled twist base, engraved TOWNES, beside a bone carton">
     </picture>
-    <p class="mono hero-cap">Concept render. Final design may differ.</p>
+    <p class="mono hero-cap">Concept render. Not final.</p>
   </div>
   <div class="hero-text">
     <p class="mono">Deodorant &middot; Cedar Vetiver</p>
-    <h1>The deodorant you keep.</h1>
+    <h1><span class="h1-l">The deodorant</span> <span class="h1-l">you keep.</span></h1>
   </div>
   <div class="hero-action">
     <p class="lede">One raw steel case for the counter, made to be refilled. The whole base twists to advance the stick. Refills are coming soon. Cedar, vetiver, and not much else.</p>
@@ -245,8 +254,8 @@ section.hero2{position:relative;display:grid;grid-template-columns:minmax(0,1fr)
         <div class="gal-track">
           <figure class="gal-slide" data-cap="Concept render. Case and carton." aria-roledescription="slide" aria-label="1 of 4"><img src="townes-concept-crop.jpg" width="680" height="804" loading="lazy" draggable="false" alt="Concept render of the raw steel TOWNES case with a knurled twist base beside its bone carton"></figure>
           <figure class="gal-slide" data-cap="Concept render. The case." aria-roledescription="slide" aria-label="2 of 4"><img src="townes-g2-case-detail.jpg" width="380" height="475" loading="lazy" draggable="false" alt="Concept render, close view of the raw steel case engraved TOWNES above its knurled twist base"></figure>
-          <figure class="gal-slide" data-cap="Concept render. The carton." aria-roledescription="slide" aria-label="3 of 4"><img src="townes-g3-carton-detail.jpg" width="340" height="425" loading="lazy" draggable="false" alt="Concept render, close view of the bone carton marked TOWNES Deodorant"></figure>
-          <figure class="gal-slide" data-cap="Label mockup. Not final." aria-roledescription="slide" aria-label="4 of 4"><img src="townes-g4-refill-label.jpg" width="720" height="900" loading="lazy" draggable="false" alt="Typeset mockup of the refill label: TOWNES, Deodorant Refill, Cedar Vetiver"></figure>
+          <figure class="gal-slide" data-cap="Concept render. The carton." aria-roledescription="slide" aria-label="3 of 4"><img src="townes-g3-carton-detail.jpg" width="340" height="425" loading="lazy" draggable="false" alt="Concept render, close view of the bone carton marked TOWNES Deodorant, with the raw steel case and its knurled base softly out of focus at the left"></figure>
+          <figure class="gal-slide" data-cap="Concept render. Refills coming soon." aria-roledescription="slide" aria-label="4 of 4"><img src="townes-g4-refill-label.jpg" width="720" height="900" loading="lazy" draggable="false" alt="Concept render of the raw steel TOWNES case beside a refill cartridge labeled TOWNES Deodorant Refill Cedar Vetiver. Refills coming soon."></figure>
         </div>
         <button type="button" class="gal-arrow gal-prev" aria-label="Previous image"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1"><path d="M14 4 L7 11 L14 18"/></svg></button>
         <button type="button" class="gal-arrow gal-next" aria-label="Next image"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1"><path d="M8 4 L15 11 L8 18"/></svg></button>
