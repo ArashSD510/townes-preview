@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" as="image" href="townes-concept-wide.jpg" media="(min-width:760px)" fetchpriority="high">
+<link rel="preload" as="image" href="townes-concept-crop.jpg" media="(max-width:759px)" fetchpriority="high">
 <meta name="robots" content="noindex,nofollow">
 <title>TOWNES | The deodorant you keep</title>
 <meta name="description" content="TOWNES is a deodorant in a matte black metal case made to be refilled, with refills coming soon. Cedar and vetiver. Join the founding list for first access.">
@@ -23,9 +25,6 @@ header{padding:22px 0;border-bottom:1px solid var(--line)}
 header .wrap{display:flex;justify-content:space-between;align-items:baseline}
 .mark{font-size:22px;letter-spacing:.38em;font-weight:500;text-decoration:none}
 header .mono{color:var(--mute)}
-.hero{display:grid;gap:36px;padding-top:44px;padding-bottom:56px}
-.hero h1{font-weight:400;font-size:clamp(44px,12vw,92px);line-height:1;letter-spacing:-.01em;margin:14px 0 20px}
-.hero h1 em{font-style:italic;display:block}
 .lede{font-size:21px;max-width:30em;color:#2a2926}
 .frame{overflow:hidden;background:#d9d2c4}
 .lbl{color:var(--mute)}
@@ -89,13 +88,9 @@ dl.spec div{grid-template-columns:160px 1fr}
 section.dark{position:relative;z-index:1}
 .sec-faq{position:relative;z-index:2;background:var(--bone)}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
-.hero .frame img{transition:transform .9s cubic-bezier(.2,.6,.2,1)}
-.hero .frame:hover img{transform:scale(1.03)}
 a.mark{transition:opacity .2s}
 a.mark:hover{opacity:.55}
 }
-.hero figure img{display:block;width:100%;height:auto;background:#d9d2c4}
-figcaption{margin-top:10px;color:var(--mute)}
 form{margin-top:30px;max-width:30em}
 label.mono{display:block;margin-bottom:10px;color:var(--mute)}
 .row{display:flex;flex-direction:column;gap:10px}
@@ -138,23 +133,84 @@ footer .wrap{display:flex;flex-direction:column;gap:8px}
 @media(min-width:760px){
 body{font-size:20px}
 .wrap{padding:0 40px}
-.hero{grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;padding-top:72px;padding-bottom:88px}
 .row{flex-direction:row}
 .row button{white-space:nowrap}
 .steps{grid-template-columns:repeat(3,1fr);gap:40px}
 section{padding:92px 0}
 footer .wrap{flex-direction:row;justify-content:space-between}
 }
+
+/* Hero: full-bleed image, transparent header overlay, small uppercase headline bottom-left (Patricks-style composition) */
+.site-hd{position:absolute;top:0;left:0;right:0;z-index:5;border-bottom:0;padding:20px 0}
+.site-hd .wrap{max-width:none}
+.site-hd .mono{color:var(--ink)}
+section.hero2{position:relative;display:grid;grid-template-columns:minmax(0,1fr);padding:0}
+.hero-media{grid-area:1/1;position:relative;overflow:hidden;min-height:clamp(400px,60svh,540px);background:#cfc9bd}
+.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;display:block}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,20,20,.72) 0,rgba(20,20,20,.38) 34%,rgba(20,20,20,0) 62%)}
+.hero-cap{position:absolute;z-index:2;left:24px;bottom:14px;color:rgba(255,255,255,.78)}
+.hero-text{grid-area:1/1;align-self:end;justify-self:start;position:relative;z-index:2;padding:0 24px 44px;color:#fff;max-width:100%}
+.hero-text .mono{color:rgba(255,255,255,.82)}
+.hero-text h1{text-wrap:balance;font-weight:500;font-size:26px;line-height:1.14;letter-spacing:.05em;text-transform:uppercase;margin:10px 0 0}
+.hero-action{padding:30px 24px 44px}
+.hero-action .lede{font-size:20px}
+.hero-action form{margin-top:24px}
+@media(min-width:760px) and (max-width:979px){
+.site-hd{padding:26px 0}
+.hero-media::after{background:linear-gradient(to top,rgba(20,20,20,.78) 0,rgba(20,20,20,.4) 34%,rgba(20,20,20,0) 62%)}
+.hero-media{min-height:clamp(440px,56svh,600px)}
+.hero-text{padding:0 40px 52px}
+.hero-cap{left:40px}
+.hero-action{padding:36px 40px 52px;max-width:600px}
+.hero-text h1{font-size:30px}
+}
+@media(min-width:980px){
+.site-hd{padding:26px 0}
+.site-hd .mark{color:var(--ink)}
+.site-hd .mono{color:rgba(255,255,255,.88)}
+.hero2{--hh:max(620px,86svh);grid-template-rows:minmax(var(--hh),auto)}
+.hero-media{min-height:0}
+.hero-media img{object-position:50% 30%}
+.hero-media::after{background:linear-gradient(to top,rgba(20,20,20,.8) 0,rgba(20,20,20,.5) 36%,rgba(20,20,20,0) 66%),linear-gradient(to left,rgba(20,20,20,.74) 0,rgba(20,20,20,.55) 28%,rgba(20,20,20,0) 56%)}
+.hero-cap{left:40px;bottom:20px}
+.hero-text{padding:120px 40px 60px;max-width:560px}
+.hero-text h1{font-size:30px}
+.hero-action{grid-area:1/1;align-self:end;justify-self:end;position:relative;z-index:2;width:min(100%,460px);padding:120px 40px 60px 0;color:#fff;margin-left:auto}
+.hero-action .lede{color:rgba(255,255,255,.92);font-size:19px}
+.hero-action form{margin-top:18px}
+.hero-action label.mono{color:rgba(255,255,255,.82);margin-bottom:8px}
+.hero-action input[type=email]{background:rgba(20,20,20,.28);color:#fff;border-color:rgba(255,255,255,.75)}
+.hero-action input[type=email]::placeholder{color:rgba(255,255,255,.72)}
+.hero-action input[type=email]:focus{outline-color:#fff}
+.hero-action button{background:var(--bone);color:var(--ink);border-color:var(--bone)}
+.hero-action button:hover,.hero-action button:focus-visible{background:transparent;color:var(--bone)}
+.hero-action .fine{color:rgba(255,255,255,.78);font-size:14px;margin-top:10px}
+.hero-action .fine.privacy{font-size:13px}
+.hero-action .fine a{color:#fff}
+.hero-action .err{color:#ffb4a6}
+.hero-action .ok{background:rgba(20,20,20,.55);border-color:rgba(255,255,255,.75);color:#fff}
+.hero-action .ok p+p{color:rgba(255,255,255,.82)}
+.hero-action .row{flex-direction:column}
+}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="mark" href="#">TOWNES</a><span class="mono">Coming soon</span></div></header>
+<header class="site-hd"><div class="wrap"><a class="mark" href="#">TOWNES</a><span class="mono">Coming soon</span></div></header>
 
 <main>
-<div class="wrap hero">
-  <div>
-    <p class="mono" style="color:var(--mute)">Deodorant &middot; Cedar Vetiver</p>
-    <h1>The deodorant <em>you keep.</em></h1>
+<section class="hero2" aria-label="TOWNES">
+  <div class="hero-media">
+    <picture>
+      <source media="(max-width:759px)" srcset="townes-concept-crop.jpg" width="680" height="804">
+      <img src="townes-concept-wide.jpg" width="1152" height="640" fetchpriority="high" decoding="async" alt="Concept render of a matte black cylindrical deodorant case with a bone carton, both marked TOWNES">
+    </picture>
+    <p class="mono hero-cap">Concept render. Final design may differ.</p>
+  </div>
+  <div class="hero-text">
+    <p class="mono">Deodorant &middot; Cedar Vetiver</p>
+    <h1>The deodorant you keep.</h1>
+  </div>
+  <div class="hero-action">
     <p class="lede">One matte black metal case for the counter, made to be refilled. Refills are coming soon. Cedar, vetiver, and not much else.</p>
     <form id="f" novalidate>
       <label class="mono" for="e">Join the founding list</label>
@@ -172,11 +228,7 @@ footer .wrap{flex-direction:row;justify-content:space-between}
       <p>Watch your inbox for a short welcome from Townes.</p>
     </div>
   </div>
-  <figure>
-    <div class="frame"><img src="townes-concept-crop.jpg" width="680" height="804" alt="Concept render of a matte black cylindrical deodorant case with a bone carton, both marked TOWNES"></div>
-    <figcaption class="mono">Concept render. Final design may differ.</figcaption>
-  </figure>
-</div>
+</section>
 
 <section class="obj" id="object">
   <div class="wrap obj-grid">
