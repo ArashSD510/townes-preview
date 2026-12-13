@@ -54,36 +54,6 @@
       }
     });
 
-    // 2) Story beside the sticky gallery. Desktop: steps brighten as they reach the middle.
-    //    Mobile: simple one-time reveals.
-    mm.add({
-      desk: MOTION + ' and (min-width: 900px)',
-      mob: MOTION + ' and (max-width: 899px)'
-    }, function (c) {
-      var steps = $$('.story-step');
-      var vh = window.innerHeight;
-      if (c.conditions.desk) {
-        steps.forEach(function (s) {
-          if (s.getBoundingClientRect().top < vh * 0.6) return; // already in view: leave as is
-          gsap.set(s, { opacity: 0.18 });
-          ScrollTrigger.create({
-            trigger: s, start: 'top 62%',
-            onEnter: function () { gsap.to(s, { opacity: 1, duration: 0.6, ease: 'power2.out', overwrite: 'auto' }); },
-            onLeaveBack: function () { gsap.to(s, { opacity: 0.18, duration: 0.4, ease: 'power2.out', overwrite: 'auto' }); }
-          });
-        });
-      } else {
-        steps.forEach(function (s) {
-          if (s.getBoundingClientRect().top < vh) return;
-          gsap.set(s, { autoAlpha: 0, y: 18 });
-          gsap.to(s, { autoAlpha: 1, y: 0, duration: 0.7, ease: 'power2.out',
-            scrollTrigger: { trigger: s, start: 'top 88%', once: true },
-            onComplete: function () { gsap.set(s, { clearProps: 'transform,opacity,visibility' }); } });
-        });
-      }
-      return function () { gsap.set(steps, { clearProps: 'opacity,transform,visibility' }); };
-    });
-
     // 3) One handoff (desktop only): the statement slides up over the briefly pinned dark section.
     mm.add(MOTION + ' and (min-width: 900px) and (min-height: 600px)', function () {
       var dark = $('#what');

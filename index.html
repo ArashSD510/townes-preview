@@ -51,10 +51,6 @@ header .mono{color:var(--mute)}
 .gal-bar{display:none}
 .js .gal-bar{display:block;position:relative;flex:0 0 72px;height:2px;background:var(--line);overflow:hidden}
 .gal-bar span{position:absolute;left:0;top:0;height:100%;width:25%;background:var(--ink)}
-.story-step{padding:26px 0;border-top:1px solid var(--line)}
-.story > .lbl{margin-bottom:14px}
-.story-step h3{font-weight:400;font-size:clamp(30px,4.2vw,46px);line-height:1.1;margin:8px 0 10px}
-.story-step p{color:#2a2926;max-width:26em}
 .irows{list-style:none;margin-top:30px;border-top:1px solid #3a3834}
 .irow{display:grid;grid-template-columns:40px 1fr;gap:4px 14px;padding:20px 0;border-bottom:1px solid #3a3834}
 .irow-n{color:#a39d90;grid-row:span 3;padding-top:6px}
@@ -75,16 +71,13 @@ dl.spec dt{color:var(--mute);padding-top:4px}
 dl.spec dd{font-size:18px;line-height:1.4}
 .spec-note{margin-top:14px}
 @media(min-width:900px){
-.obj-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:72px;align-items:start}
-.gal{position:sticky;top:48px}
-.story-step{min-height:58vh;display:flex;flex-direction:column;justify-content:center}
+.gal{width:min(100%,540px);margin:0 auto}
 .irow{grid-template-columns:64px 1.1fr 1fr 1.5fr;align-items:baseline;gap:20px;padding:24px 0}
 .irow-n{grid-row:auto;padding-top:0}
 .spec-grid{grid-template-columns:.85fr 1.15fr;gap:80px;align-items:center}
 .spec-svg{max-width:360px}
 dl.spec div{grid-template-columns:160px 1fr}
 }
-@media(prefers-reduced-motion:reduce){.gal{position:static!important}}
 section.dark{position:relative;z-index:1}
 .sec-faq{position:relative;z-index:2;background:var(--bone)}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
@@ -253,7 +246,7 @@ section.hero2{position:relative;display:grid;grid-template-columns:minmax(0,1fr)
   <div class="hero-media">
     <picture>
       <source media="(max-width:759px)" srcset="townes-concept-crop.jpg" width="680" height="804">
-      <img src="townes-hero-left-1920.jpg" srcset="townes-hero-left-1920.jpg 1920w, townes-hero-left-2560.jpg 2560w, townes-hero-left-3840.jpg 3840w" sizes="100vw" width="3840" height="2160" fetchpriority="high" decoding="async" alt="Concept render of a raw steel cylindrical deodorant case with a knurled twist base, engraved TOWNES, beside a bone carton">
+      <img src="townes-hero-left-1920.jpg" srcset="townes-hero-left-1920.jpg 1920w, townes-hero-left-2560.jpg 2560w, townes-hero-left-3840.jpg 3840w" sizes="100vw" width="3840" height="2160" fetchpriority="high" decoding="async" alt="Concept render of a raw steel cylindrical deodorant case with a knurled twist base, beside a bone carton">
     </picture>
     <p class="mono hero-cap">Concept render. Not final.</p>
   </div>
@@ -283,13 +276,13 @@ section.hero2{position:relative;display:grid;grid-template-columns:minmax(0,1fr)
   </div>
 </section>
 
-<section class="obj" id="object">
+<section class="obj" id="gallery" aria-label="Concept renders">
   <div class="wrap obj-grid">
     <div class="gal" data-gallery aria-roledescription="carousel" aria-label="TOWNES concept renders">
       <div class="gal-frame" tabindex="0" aria-label="Concept renders. Use the arrows or swipe.">
         <div class="gal-track">
           <figure class="gal-slide" data-cap="Concept render. Case and carton." aria-roledescription="slide" aria-label="1 of 4"><img src="townes-concept-crop.jpg" width="680" height="804" loading="lazy" draggable="false" alt="Concept render of the raw steel TOWNES case with a knurled twist base beside its bone carton"></figure>
-          <figure class="gal-slide" data-cap="Concept render. The case." aria-roledescription="slide" aria-label="2 of 4"><img src="townes-g2-case-detail.jpg" width="380" height="475" loading="lazy" draggable="false" alt="Concept render, close view of the raw steel case engraved TOWNES above its knurled twist base"></figure>
+          <figure class="gal-slide" data-cap="Concept render. The case." aria-roledescription="slide" aria-label="2 of 4"><img src="townes-g2-case-detail.jpg" width="380" height="475" loading="lazy" draggable="false" alt="Concept render, close view of the raw steel case of plain raw steel above its knurled twist base"></figure>
           <figure class="gal-slide" data-cap="Concept render. The carton." aria-roledescription="slide" aria-label="3 of 4"><img src="townes-g3-carton-detail.jpg" width="340" height="425" loading="lazy" draggable="false" alt="Concept render, close view of the bone carton marked TOWNES Deodorant, with the raw steel case and its knurled base softly out of focus at the left"></figure>
           <figure class="gal-slide" data-cap="Concept render. Refills coming soon." aria-roledescription="slide" aria-label="4 of 4"><img src="townes-g4-refill-label.jpg" width="720" height="900" loading="lazy" draggable="false" alt="Concept render of the raw steel TOWNES case beside a refill cartridge labeled TOWNES Deodorant Refill Cedar Vetiver. Refills coming soon."></figure>
         </div>
@@ -301,14 +294,6 @@ section.hero2{position:relative;display:grid;grid-template-columns:minmax(0,1fr)
         <span class="mono gal-count" aria-hidden="true"></span>
         <div class="gal-bar" aria-hidden="true"><span></span></div>
       </div>
-    </div>
-
-    <div class="story">
-      <p class="mono lbl">01 / The object</p>
-      <div class="story-step"><span class="mono lbl">01</span><h3>The deodorant you keep.</h3><p>One raw steel case for the counter.</p></div>
-      <div class="story-step"><span class="mono lbl">02</span><h3>Cedar and vetiver.</h3><p>Warm and woody, and meant to sit quietly.</p></div>
-      <div class="story-step"><span class="mono lbl">03</span><h3>Made to be refilled.</h3><p>The case is made to be refilled, so it stays. Refills are coming soon.</p></div>
-      <div class="story-step"><span class="mono lbl">04</span><h3>For odor, nothing louder.</h3><p>TOWNES is a deodorant made for odor. It is not an antiperspirant.</p><p><a class="btn" href="#f">Join the founding list</a></p></div>
     </div>
   </div>
 </section>
